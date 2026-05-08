@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supporting MT - HUT Lion Group</title>
+<style>
+  :root {
+    --lion-orange: #E8520A;
+    --lion-dark: #1a1a2e;
+    --lion-gold: #F4A80A;
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --text: #2d2d2d;
+    --muted: #888;
+    --border: #e0e0e0;
+    --success: #27ae60;
+    --danger: #e74c3c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+  }
+  header {
+    background: linear-gradient(135deg, var(--lion-dark) 0%, #16213e 100%);
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .lion-logo {
+    width: 48px; height: 48px;
+    background: var(--lion-orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; color: #fff;
+    flex-shrink: 0;
+  }
+  header h1 { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+  header p { font-size: 0.78rem; color: var(--lion-gold); margin-top: 2px; }
+
+  .container { max-width: 520px; margin: 32px auto; padding: 0 16px 40px; }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    animation: fadeIn .35s ease;
+  }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+  .step-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--lion-orange);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+  .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 24px; line-height: 1.5; }
+
+  label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #555; }
+  input, select {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 0.95rem;
+    outline: none; transition: border .2s;
+    color: var(--text); background: #fafafa;
+  }
+  input:focus, select:focus { border-color: var(--lion-orange); background: #fff; }
+  .field { margin-bottom: 18px; }
+
+  .btn {
+    width: 100%; padding: 13px;
+    background: var(--lion-orange);
+    color: #fff; border: none; border-radius: 10px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: background .2s, transform .1s;
+    margin-top: 4px;
+  }
+  .btn:hover { background: #c94308; }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { background: #ccc; cursor: not-allowed; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--lion-orange);
+    border: 2px solid var(--lion-orange);
+    margin-top: 10px;
+  }
+  .btn-secondary:hover { background: #fff3ee; }
+
+  .alert {
+    padding: 12px 14px; border-radius: 8px;
+    font-size: 0.87rem; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .alert-error { background: #fdecea; color: var(--danger); border: 1px solid #f5c6c6; }
+  .alert-success { background: #e9f7ef; color: var(--success); border: 1px solid #b7dfca; }
+  .alert-info { background: #fff8e1; color: #9a6800; border: 1px solid #f0d77d; }
+
+  /* User info box */
+  .user-box {
+    background: linear-gradient(135deg, #fff8f0, #fff);
+    border: 1.5px solid #fdc99a;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .user-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--lion-orange);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .user-name { font-weight: 700; font-size: 1rem; }
+  .user-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* Quota cards */
+  .quota-grid { display: grid; gap: 12px; margin-bottom: 22px; }
+  .quota-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+    cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; gap: 14px;
+    position: relative;
+  }
+  .quota-card:hover:not(.disabled) { border-color: var(--lion-orange); background: #fff8f3; }
+  .quota-card.selected { border-color: var(--lion-orange); background: #fff3eb; box-shadow: 0 0 0 2px #fbbf93; }
+  .quota-card.disabled { opacity: 0.45; cursor: not-allowed; }
+  .div-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .div-name { font-weight: 700; font-size: 0.95rem; }
+  .div-quota { font-size: 0.82rem; margin-top: 2px; }
+  .quota-badge {
+    margin-left: auto;
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 0.78rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .badge-ok { background: #e0f7ea; color: #1a7a45; }
+  .badge-low { background: #fff3cd; color: #9a6800; }
+  .badge-full { background: #fde8e8; color: #c0392b; }
+  .check-radio { display: none; }
+  .quota-card .check-icon {
+    position: absolute; top: 10px; right: 12px;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: #fff;
+    transition: all .2s;
+  }
+  .quota-card.selected .check-icon {
+    background: var(--lion-orange); border-color: var(--lion-orange);
+  }
+
+  /* Success page */
+  .success-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; color: #fff;
+    box-shadow: 0 4px 20px rgba(39,174,96,0.35);
+  }
+  .success-card { text-align: center; }
+  .ticket-box {
+    background: #f8f9fa; border-radius: 12px;
+    padding: 18px; margin: 22px 0;
+    text-align: left; border: 1.5px dashed #d0d0d0;
+  }
+  .ticket-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+  .ticket-row:not(:last-child) { border-bottom: 1px solid #eee; }
+  .ticket-key { font-size: 0.82rem; color: var(--muted); }
+  .ticket-val { font-size: 0.88rem; font-weight: 600; }
+
+  .loader {
+    display: inline-block; width: 18px; height: 18px;
+    border: 2.5px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    vertical-align: middle; margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .progress-bar {
+    display: flex; gap: 6px; margin-bottom: 28px;
+    justify-content: center;
+  }
+  .progress-step {
+    width: 28px; height: 5px; border-radius: 3px;
+    background: var(--border);
+    transition: background .3s;
+  }
+  .progress-step.active { background: var(--lion-orange); }
+  .progress-step.done { background: var(--lion-gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lion-logo">L</div>
+  <div>
+    <h1>Supporting MT — HUT Lion Group</h1>
+    <p>Pendaftaran Panitia Pendukung</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-step active" id="ps1"></div>
+    <div class="progress-step" id="ps2"></div>
+    <div class="progress-step" id="ps3"></div>
+  </div>
+
+  <!-- PAGE 1: Check ID -->
+  <div class="card" id="page1">
+    <div class="step-label">Langkah 1 dari 3</div>
+    <h2>Cek ID Karyawan</h2>
+    <p class="sub">Masukkan ID karyawan kamu untuk memeriksa apakah sudah terdaftar dalam sistem.</p>
+
+    <div id="alertBox1"></div>
+
+    <div class="field">
+      <label>ID Karyawan</label>
+      <input type="text" id="empId" placeholder="Contoh: LG-12345" autocomplete="off" />
+    </div>
+    <button class="btn" id="btnCheck" onclick="checkID()">
+      Cek ID
+    </button>
+  </div>
+
+  <!-- PAGE 2: Choose Division -->
+  <div class="card" id="page2" style="display:none">
+    <div class="step-label">Langkah 2 dari 3</div>
+    <h2>Pilih Divisi</h2>
+    <p class="sub">Pilih divisi yang ingin kamu ikuti. Perhatikan sisa kuota yang tersedia.</p>
+
+    <div class="user-box" id="userBox"></div>
+    <div id="alertBox2"></div>
+
+    <div class="quota-grid" id="quotaGrid"></div>
+
+    <button class="btn" id="btnRegister" onclick="submitRegistration()" disabled>
+      Daftarkan Saya
+    </button>
+    <button class="btn btn-secondary" onclick="goBack()">← Kembali</button>
+  </div>
+
+  <!-- PAGE 3: Success -->
+  <div class="card success-card" id="page3" style="display:none">
+    <div class="success-icon">🎉</div>
+    <div class="step-label" style="text-align:center">Pendaftaran Berhasil</div>
+    <h2 style="font-size:1.4rem">Terima Kasih!</h2>
+    <p class="sub">Kamu telah berhasil mendaftar sebagai Supporting MT HUT Lion Group. Sampai jumpa di hari H!</p>
+
+    <div class="ticket-box" id="ticketBox"></div>
+
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:18px">
+      Screenshot halaman ini sebagai bukti pendaftaranmu. Informasi lebih lanjut akan disampaikan melalui grup atau atasan kamu.
+    </p>
+    <button class="btn" onclick="resetForm()" style="background:var(--lion-dark)">
+      ← Kembali ke Halaman Awal
+    </button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG — GANTI DENGAN URL GOOGLE APPS SCRIPT WEB APP KAMU
+// ============================================================
+const SCRIPT_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+const DEMO_MODE = true; // Set false jika sudah pakai Google Apps Script
+
+// === DUMMY DATA ===
+const DUMMY_EMPLOYEES = {
+  "LG-00001": { name: "Budi Santoso",    dept: "HR & GA" },
+  "LG-00002": { name: "Sari Dewi",       dept: "Finance" },
+  "LG-00003": { name: "Rizky Pratama",   dept: "IT Department" },
+  "LG-00004": { name: "Annisa Rahma",    dept: "Marketing" },
+  "LG-00005": { name: "Dimas Aditya",    dept: "Operations" },
+  "LG-00006": { name: "Putri Handayani", dept: "Legal" },
+  "LG-DEMO":  { name: "Demo User",       dept: "Testing" },
+};
+const ALREADY_REGISTERED = { "LG-00006": "Konsumsi" }; // simulasi sudah terdaftar
+
+let dummyQuota = {
+  acara:        { sisa: 10, total: 20 },
+  perlengkapan: { sisa: 3,  total: 15 },
+  konsumsi:     { sisa: 0,  total: 10 },
+  umum:         { sisa: 7,  total: 25 },
+};
+
+// Divisi data (quota diambil dari Google Sheets via API)
+const DIVISI_META = [
+  { id: "acara",        label: "Acara",        icon: "🎭", color: "#fff0e6", iconBg: "#ffe0c2" },
+  { id: "perlengkapan", label: "Perlengkapan",  icon: "🛠️", color: "#e8f4fd", iconBg: "#c2e0f9" },
+  { id: "konsumsi",     label: "Konsumsi",      icon: "🍱", color: "#edfaf1", iconBg: "#c2f0d3" },
+  { id: "umum",         label: "Umum",          icon: "📋", color: "#fdf6e3", iconBg: "#f9e6a2" },
+];
+
+let currentUser = null;
+let selectedDivisi = null;
+let quotaData = {};
+
+// ---- Helpers ----
+function setAlert(boxId, msg, type) {
+  const el = document.getElementById(boxId);
+  if (!msg) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="alert alert-${type}"><span>${msg}</span></div>`;
+}
+function setLoading(btnId, loading, text) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = loading;
+  btn.innerHTML = loading ? `<span class="loader"></span> Memproses...` : text;
+}
+function setProgress(step) {
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById("ps" + i);
+    if (i < step) el.className = "progress-step done";
+    else if (i === step) el.className = "progress-step active";
+    else el.className = "progress-step";
+  }
+}
+
+// ---- Page navigation ----
+function showPage(n) {
+  document.getElementById("page1").style.display = n === 1 ? "" : "none";
+  document.getElementById("page2").style.display = n === 2 ? "" : "none";
+  document.getElementById("page3").style.display = n === 3 ? "" : "none";
+  setProgress(n);
+}
+function goBack() { showPage(1); }
+function resetForm() {
+  document.getElementById("empId").value = "";
+  currentUser = null; selectedDivisi = null; quotaData = {};
+  setAlert("alertBox1", "", "");
+  showPage(1);
+}
+
+// ---- Step 1: Check ID ----
+async function checkID() {
+  const id = document.getElementById("empId").value.trim().toUpperCase();
+  if (!id) { setAlert("alertBox1", "⚠️ Mohon masukkan ID karyawan.", "error"); return; }
+
+  setLoading("btnCheck", true, "Cek ID");
+  setAlert("alertBox1", "", "");
+
+  await delay(700); // simulasi loading
+
+  if (DEMO_MODE) {
+    const emp = DUMMY_EMPLOYEES[id];
+    if (!emp) {
+      setAlert("alertBox1", "❌ ID tidak ditemukan dalam database. Pastikan ID kamu benar.", "error");
+    } else if (ALREADY_REGISTERED[id]) {
+      setAlert("alertBox1", `✅ Kamu sudah terdaftar di Divisi <strong>${ALREADY_REGISTERED[id]}</strong>. Tidak bisa mendaftar ulang.`, "info");
+    } else {
+      currentUser = { id, name: emp.name, dept: emp.dept };
+      quotaData = { ...dummyQuota };
+      renderPage2();
+      showPage(2);
+    }
+    setLoading("btnCheck", false, "Cek ID");
+    return;
+  }
+
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=checkID&id=${encodeURIComponent(id)}`);
+    const data = await res.json();
+    if (data.status === "not_found") {
+      setAlert("alertBox1", "❌ ID tidak ditemukan dalam database. Pastikan ID kamu benar.", "error");
+    } else if (data.status === "already_registered") {
+      setAlert("alertBox1", `✅ Kamu sudah terdaftar di Divisi <strong>${data.divisi}</strong>. Tidak bisa mendaftar ulang.`, "info");
+    } else if (data.status === "eligible") {
+      currentUser = { id: data.id, name: data.name, dept: data.dept };
+      quotaData = data.quota;
+      renderPage2();
+      showPage(2);
+    } else {
+      setAlert("alertBox1", "❌ Terjadi kesalahan. Coba lagi.", "error");
+    }
+  } catch (e) {
+    setAlert("alertBox1", "🔌 Tidak dapat terhubung ke server. Periksa koneksi atau coba lagi.", "error");
+  }
+  setLoading("btnCheck", false, "Cek ID");
+}
+
+// ---- Step 2: Show division cards ----
+function renderPage2() {
+  // User box
+  const initials = currentUser.name.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase();
+  document.getElementById("userBox").innerHTML = `
+    <div class="user-avatar">${initials}</div>
+    <div>
+      <div class="user-name">${currentUser.name}</div>
+      <div class="user-meta">${currentUser.id} · ${currentUser.dept}</div>
+    </div>
+  `;
+
+  // Quota cards
+  const grid = document.getElementById("quotaGrid");
+  grid.innerHTML = "";
+  selectedDivisi = null;
+  document.getElementById("btnRegister").disabled = true;
+  setAlert("alertBox2", "", "");
+
+  DIVISI_META.forEach(div => {
+    const q = quotaData[div.id] || { sisa: 0, total: 0 };
+    const isFull = q.sisa <= 0;
+    const isLow = q.sisa > 0 && q.sisa <= 5;
+    const badgeClass = isFull ? "badge-full" : isLow ? "badge-low" : "badge-ok";
+    const badgeText = isFull ? "Penuh" : `Sisa ${q.sisa}`;
+
+    const card = document.createElement("div");
+    card.className = "quota-card" + (isFull ? " disabled" : "");
+    card.id = "card_" + div.id;
+    card.innerHTML = `
+      <div class="div-icon" style="background:${div.iconBg}">${div.icon}</div>
+      <div style="flex:1">
+        <div class="div-name">Divisi ${div.label}</div>
+        <div class="div-quota" style="color:${isFull?'var(--danger)':isLow?'#9a6800':'var(--success)'}">
+          ${isFull ? "Kuota Penuh" : `${q.sisa} dari ${q.total} tersisa`}
+        </div>
+      </div>
+      <span class="quota-badge ${badgeClass}">${badgeText}</span>
+      <div class="check-icon">✓</div>
+    `;
+    if (!isFull) card.onclick = () => selectDivisi(div.id);
+    grid.appendChild(card);
+  });
+}
+
+function selectDivisi(divId) {
+  DIVISI_META.forEach(d => {
+    const c = document.getElementById("card_" + d.id);
+    if (c && !c.classList.contains("disabled")) c.classList.remove("selected");
+  });
+  document.getElementById("card_" + divId).classList.add("selected");
+  selectedDivisi = divId;
+  document.getElementById("btnRegister").disabled = false;
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ---- Step 3: Submit registration ----
+async function submitRegistration() {
+  if (!selectedDivisi) return;
+  setLoading("btnRegister", true, "Daftarkan Saya");
+  setAlert("alertBox2", "", "");
+
+  await delay(900);
+
+  if (DEMO_MODE) {
+    dummyQuota[selectedDivisi].sisa = Math.max(0, dummyQuota[selectedDivisi].sisa - 1);
+    ALREADY_REGISTERED[currentUser.id] = selectedDivisi;
+    const regNum = "LG-" + Date.now().toString().slice(-6);
+    renderSuccess({ regNumber: regNum });
+    showPage(3);
+    setLoading("btnRegister", false, "Daftarkan Saya");
+    return;
+  }
+
+  try {
+    const payload = {
+      action: "register",
+      id: currentUser.id,
+      name: currentUser.name,
+      dept: currentUser.dept,
+      divisi: selectedDivisi,
+      timestamp: new Date().toISOString()
+    };
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.status === "success") {
+      renderSuccess(data);
+      showPage(3);
+    } else if (data.status === "quota_full") {
+      setAlert("alertBox2", "⚠️ Maaf, kuota divisi ini baru saja penuh. Silakan pilih divisi lain.", "error");
+      quotaData[selectedDivisi].sisa = 0;
+      renderPage2();
+    } else {
+      setAlert("alertBox2", "❌ Gagal mendaftar. " + (data.message || "Coba lagi."), "error");
+    }
+  } catch (e) {
+    setAlert("alertBox2", "🔌 Koneksi gagal. Coba lagi.", "error");
+  }
+  setLoading("btnRegister", false, "Daftarkan Saya");
+}
+
+function renderSuccess(data) {
+  const divMeta = DIVISI_META.find(d => d.id === selectedDivisi);
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("id-ID", { day:"2-digit", month:"long", year:"numeric" });
+  const timeStr = now.toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit" });
+
+  document.getElementById("ticketBox").innerHTML = `
+    <div class="ticket-row"><span class="ticket-key">Nama</span><span class="ticket-val">${currentUser.name}</span></div>
+    <div class="ticket-row"><span class="ticket-key">ID Karyawan</span><span class="ticket-val">${currentUser.id}</span></div>
+    <div class="ticket-row"><span class="ticket-key">Departemen</span><span class="ticket-val">${currentUser.dept}</span></div>
+    <div class="ticket-row"><span class="ticket-key">Divisi</span><span class="ticket-val">${divMeta.icon} Divisi ${divMeta.label}</span></div>
+    <div class="ticket-row"><span class="ticket-key">Tanggal Daftar</span><span class="ticket-val">${dateStr}, ${timeStr}</span></div>
+    <div class="ticket-row"><span class="ticket-key">No. Registrasi</span><span class="ticket-val" style="color:var(--lion-orange)">${data.regNumber || "LG-" + Date.now().toString().slice(-6)}</span></div>
+  `;
+}
+
+// Allow Enter key on ID field
+document.getElementById("empId").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkID();
+});
+</script>
+</body>
+</html>
